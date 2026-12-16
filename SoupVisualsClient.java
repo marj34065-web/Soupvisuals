@@ -22,11 +22,12 @@ import net.minecraft.entity.player.PlayerInventory;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
 import net.minecraft.particle.DustParticleEffect;
-import net.minecraft.registry.entry.RegistryEntry;
+import net.minecraft.sound.SoundCategory;
 import net.minecraft.sound.SoundEvent;
 import net.minecraft.text.Text;
 import net.minecraft.util.ActionResult;
 import net.minecraft.util.Identifier;
+import net.minecraft.util.math.random.Random;
 import org.lwjgl.glfw.GLFW;
 
 import java.io.IOException;
@@ -282,7 +283,8 @@ public class SoupVisualsClient implements ClientModInitializer {
         public void onAttack(MinecraftClient mc, Entity e) {
             if (!(e instanceof LivingEntity)) return;
             SoundEvent ev = SoundEvent.of(Identifier.of(MOD_ID, "hit" + (sound.index + 1)));
-            mc.getSoundManager().play(PositionedSoundInstance.master(RegistryEntry.of(ev), pitch.value, volume.value));
+            mc.getSoundManager().play(new PositionedSoundInstance(ev, SoundCategory.PLAYERS, volume.value, pitch.value,
+                    Random.create(), mc.player.getX(), mc.player.getY(), mc.player.getZ()));
         }
     }
 
